@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Utilisateur</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <h3>Rappel Médicaments</h3>
+        <div>
+            <a href="{{ url_for('dashboard') }}">Tableau de bord</a>
+            <a href="{{ url_for('add_medication') }}">Ajouter Médicament</a>
+            <a href="{{ url_for('contact') }}">Aide</a>
+            <a href="/logout">Déconnexion</a>
+        </div>
+    </nav>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <div class="container">
+        <h1>Profil Utilisateur</h1>
+        <form action="/update_profile" method="POST">
+            <label for="username">Nom d'utilisateur :</label>
+            <input type="text" id="username" name="username" value="user123" readonly>
+            
+            <label for="email">Email :</label>
+            <input type="email" id="email" name="email" value="user@example.com">
+            
+            <label for="first_name">Prénom :</label>
+            <input type="text" id="first_name" name="first_name" value="Jean">
+            
+            <label for="last_name">Nom :</label>
+            <input type="text" id="last_name" name="last_name" value="Dupont">
+            
+            <label for="phone_number">Numéro de téléphone :</label>
+            <input type="tel" id="phone_number" name="phone_number" value="+123456789">
+            
+            <button type="submit">Mettre à jour</button>
+        </form>
+    </div>
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+<footer>
+    <p>&copy; 2025 Rappel Médicaments. Tous droits réservés.</p>
+    <ul class="social-media">
+        <li><a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+        <li><a href="https://www.twitter.com" target="_blank"><i class="fab fa-twitter"></i></a></li>
+        <li><a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a></li>
+        <li><a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
+        <li><a href="https://t.me/your_channel" target="_blank"><i class="fab fa-telegram-plane"></i></a></li>
+    </ul>
+</footer>
+</body>
+</html>

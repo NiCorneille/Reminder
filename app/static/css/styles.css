@@ -1,0 +1,108 @@
+/* app/static/css/styles.css */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+.navbar {
+    background-image: url('logo.jpg');
+    color: white;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.navbar a {
+    color: white;
+    margin-left: 1rem;
+    text-decoration: none;
+}
+.container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    text-align: center;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 400px;
+    margin: 0 auto;
+}
+label {
+    font-weight: bold;
+}
+input, textarea {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+button {
+    background-color: #f340db;
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #2db7cf;
+}
+#medication-list {
+    list-style: none;
+    padding: 0;
+}
+#medication-list li {
+    background-color: #f8f9fa;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 4px;
+}
+.profile-info {
+    background-color: #e9ecef;
+    padding: 1rem;
+    border-radius: 4px;
+}
+.flash {
+    padding: 1rem;
+    margin: 1rem auto;
+    max-width: 800px;
+    border-radius: 4px;
+    text-align: center;
+}
+.flash.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+.flash.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+footer {
+    text-align: center;
+    padding: 20px 0;
+    background: rgba(230, 56, 215, 0.8);
+    color: white;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    margin-top: 20px;
+}
+.social-media {
+    list-style: none; /* Supprime les puces */
+    padding: 0; /* Supprime le padding */
+    margin: 0; /* Espace au-dessus et en dessous */
+    text-align: center;
+}
+
+.social-media li {
+    display: inline;
+    margin: 0 10px; /* Espace entre les icônes verticalement */
+}
+
+.social-media a {
+    text-decoration: none; /* Supprime le soulignement */
+    color: #000; /* Changez la couleur selon votre design */
+    font-size: 20px; /* Taille de l'icône */
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un Médicament</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <h3>Rappel Médicaments</h3>
+        <div>
+            <a href="{{ url_for('dashboard') }}">Tableau de bord</a>
+            <a href="{{ url_for('profile') }}">Profil</a>
+            <a href="{{ url_for('contact') }}">Aide</a>
+            <a href="/logout">Déconnexion</a>
+        </div>
+    </nav>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <div class="container">
+        <h1>Ajouter un Médicament</h1>
+        <form action="/add_medication" method="POST">
+            <label for="name">Nom du médicament :</label>
+            <input type="text" id="name" name="name" required>
+            
+            <label for="description">Description :</label>
+            <textarea id="description" name="description" rows="3"></textarea>
+            
+            <label for="dosage">Dosage :</label>
+            <input type="text" id="dosage" name="dosage" placeholder="ex: 1 comprimé">
+            
+            <label for="frequency">Fréquence :</label>
+            <input type="text" id="frequency" name="frequency" placeholder="ex: toutes les 8 heures">
+            
+            <label for="start_date">Date de début :</label>
+            <input type="date" id="start_date" name="start_date">
+            
+            <label for="end_date">Date de fin :</label>
+            <input type="date" id="end_date" name="end_date">
+            
+            <label for="reminder_time">Heure du rappel :</label>
+            <input type="time" id="reminder_time" name="reminder_time">
+            
+            <label for="days">Jours :</label>
+            <input type="text" id="days" name="days" placeholder="ex: Lun,Mar,Ven">
+            
+            <button type="submit">Ajouter</button>
+        </form>
+    </div>
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+ <footer>
+    <p>&copy; 2025 Rappel Médicaments. Tous droits réservés.</p>
+    <ul class="social-media">
+        <li><a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+        <li><a href="https://www.twitter.com" target="_blank"><i class="fab fa-twitter"></i></a></li>
+        <li><a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a></li>
+        <li><a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
+        <li><a href="https://t.me/your_channel" target="_blank"><i class="fab fa-telegram-plane"></i></a></li>
+    </ul>
+ </footer>
+</body>
+</html>

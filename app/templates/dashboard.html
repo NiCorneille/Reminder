@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <h3>Rappel Médicaments</h3>
+        <div>
+            <a href="{{ url_for('add_medication') }}">Ajouter Médicament</a>
+            <a href="{{ url_for('profile') }}">Profil</a>
+            <a href="{{ url_for('contact') }}">Aide</a>
+            <a href="/logout">Déconnexion</a>
+        </div>
+    </nav>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <div class="container">
+        <h1>Tableau de bord</h1>
+        <h2>Vos Médicaments</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Dosage</th>
+                    <th>Fréquence</th>
+                    <th>Rappel</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Exemple de données statiques, à remplacer par des données dynamiques -->
+                <tr>
+                    <td>Paracétamol</td>
+                    <td>1 comprimé</td>
+                    <td>Toutes les 8h</td>
+                    <td>08:00, Lun-Ven</td>
+                    <td><a href="#">Modifier</a> | <a href="#">Supprimer</a></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h2>Notifications</h2>
+        <ul>
+            <li>Rappel : Prenez Paracétamol à 08:00 - <em>Non lu</em></li>
+            <li>Bienvenue dans l'application ! - <em>Lu</em></li>
+        </ul>
+    </div>
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+<footer>
+    <p>&copy; 2025 Rappel Médicaments. Tous droits réservés.</p>
+    <ul class="social-media">
+        <li><a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+        <li><a href="https://www.twitter.com" target="_blank"><i class="fab fa-twitter"></i></a></li>
+        <li><a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a></li>
+        <li><a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
+        <li><a href="https://t.me/your_channel" target="_blank"><i class="fab fa-telegram-plane"></i></a></li>
+    </ul>
+</footer>
+</body>
+</html>
